@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --void: #05080d;
+  --lab-navy: #0a1420;
+  --panel: #0e1a26;
+  --bio-blue: #3ec6ff;
+  --bio-blue-dim: #1b6fb0;
+  --teal: #2be0c4;
+  --gold: #d8b673;
+  --ink: #eaf2f7;
+  --ink-dim: #8ea4b3;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-void: var(--void);
+  --color-lab-navy: var(--lab-navy);
+  --color-panel: var(--panel);
+  --color-bio-blue: var(--bio-blue);
+  --color-bio-blue-dim: var(--bio-blue-dim);
+  --color-teal: var(--teal);
+  --color-gold: var(--gold);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+
+  --font-sora: var(--font-sora), sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
+  --font-sans: var(--font-inter), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base custom resets */
+html {
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--void);
+  color: var(--ink);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
 }
+
+/* Lenis smooth scroll adjustments */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--panel);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bio-blue-dim);
+}
+
+/* Hide default cursor when CustomCursor is active */
+body.cursor-none-active,
+body.cursor-none-active * {
+  cursor: none !important;
+}
+
